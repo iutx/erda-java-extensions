@@ -29,6 +29,7 @@ public class ThreadStatsProvider implements StatsProvider {
 
     @Override
     public List<Metric> get() {
+        threads.findDeadlockedThreads()
         List<Metric> metrics = new ArrayList<Metric>();
         metrics.add(Metric.New("jvm_thread", DateTime.currentTimeNano()).addTag("name", "count").addField("count", threads.getThreadCount()));
         metrics.add(Metric.New("jvm_thread", DateTime.currentTimeNano()).addTag("name", "daemon_count").addField("state", threads.getDaemonThreadCount()));
